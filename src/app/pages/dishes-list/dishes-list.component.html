@@ -1,0 +1,17 @@
+<section class="page">
+  <header class="head">
+    <h1>Nos plats</h1>
+    <a routerLink="/plats/ajouter" class="btn">+ Ajouter un plat</a>
+  </header>
+
+  <app-search-bar (searchChange)="searchTerm.set($event)" />
+  <app-category-filter [categories]="categories()" (categoryChange)="selectedCat.set($event)" />
+
+  <div class="grid">
+    @for (d of filtered(); track d.id) {
+      <app-dish-card [dish]="d" (delete)="onDelete($event)" />
+    } @empty {
+      <p>Aucun plat trouvé.</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,13 @@
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.filters button {
+  padding: .4rem .9rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.filters button.active {
+  background: #c9a227;
+  color: #fff;
+  border-color: #c9a227;
+}

@@ -1,0 +1,16 @@
+<article class="card">
+  <img [src]="dish.image || 'assets/placeholder.jpg'" [alt]="dish.name" />
+  <div class="body">
+    <h3>{{ dish.name }}</h3>
+    <p class="desc">{{ dish.description }}</p>
+    <p class="cat">{{ dish.category?.name }}</p>
+    <div class="row">
+      <span class="price">{{ dish.price | number:'1.2-2' }} €</span>
+      <div class="actions">
+        <button (click)="add.emit(dish)">+ Panier</button>
+        <a [routerLink]="['/plats/edit', dish.id]">✏️</a>
+        <button class="danger" (click)="delete.emit(dish.id)">🗑️</button>
+      </div>
+    </div>
+  </div>
+</article>

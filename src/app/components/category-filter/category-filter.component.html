@@ -1,0 +1,6 @@
+<div class="filters">
+  <button [class.active]="active() === null" (click)="select(null)">Tout</button>
+  @for (c of categories; track c.id) {
+    <button [class.active]="active() === c.id" (click)="select(c.id)">{{ c.name }}</button>
+  }
+</div>

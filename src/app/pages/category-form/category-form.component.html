@@ -1,0 +1,8 @@
+<section class="page">
+  <h1>{{ id ? 'Modifier' : 'Ajouter' }} une catégorie</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+    <input formControlName="name" placeholder="Nom" />
+    <textarea formControlName="description" placeholder="Description" rows="3"></textarea>
+    <button type="submit" [disabled]="form.invalid">Enregistrer</button>
+  </form>
+</section>

@@ -1,0 +1,17 @@
+.form { display: grid; gap: .75rem; max-width: 480px; }
+.form label { display: flex; flex-direction: column; gap: .25rem; font-weight: 500; }
+.form input, .form textarea, .form select {
+  padding: .5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.form .check { flex-direction: row; align-items: center; gap: .5rem; }
+.form button {
+  padding: .6rem 1rem;
+  background: #c9a227;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.form button:disabled { opacity: .5; }

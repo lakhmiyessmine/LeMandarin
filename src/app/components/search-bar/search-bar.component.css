@@ -1,0 +1,7 @@
+.search-input {
+  padding: .5rem .75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 320px;
+}

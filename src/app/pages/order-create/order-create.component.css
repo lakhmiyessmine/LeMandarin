@@ -1,0 +1,22 @@
+.page { padding: 1.5rem 2rem; }
+.customer label { display: block; margin: .5rem 0; }
+.customer input {
+  padding: .4rem; border: 1px solid #ddd; border-radius: 4px; margin-left: .5rem;
+}
+.dishes { list-style: none; padding: 0; }
+.dishes li {
+  display: flex; justify-content: space-between;
+  padding: .4rem 0; border-bottom: 1px solid #f0f0f0;
+}
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .5rem; border-bottom: 1px solid #eee; text-align: left; }
+.qty { width: 60px; padding: .3rem; border: 1px solid #ddd; border-radius: 4px; }
+.primary {
+  background: #c9a227;
+  color: #fff;
+  padding: .6rem 1.2rem;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.primary:disabled { opacity: .5; }

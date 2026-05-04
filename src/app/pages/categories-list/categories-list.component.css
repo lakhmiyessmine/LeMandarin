@@ -1,0 +1,12 @@
+.page { padding: 1.5rem 2rem; }
+.head { display: flex; justify-content: space-between; align-items: center; }
+.btn {
+  background: #c9a227;
+  color: #fff;
+  padding: .5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { padding: .6rem; border-bottom: 1px solid #eee; text-align: left; }
+button { background: none; border: 0; cursor: pointer; }

@@ -1,0 +1,24 @@
+<section class="page">
+  <header class="head">
+    <h1>Catégories</h1>
+    <a routerLink="/categories/ajouter" class="btn">+ Ajouter</a>
+  </header>
+
+  <table>
+    <thead>
+      <tr><th>Nom</th><th>Description</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      @for (c of categories(); track c.id) {
+        <tr>
+          <td>{{ c.name }}</td>
+          <td>{{ c.description }}</td>
+          <td>
+            <a [routerLink]="['/categories/edit', c.id]">✏️</a>
+            <button (click)="remove(c.id)">🗑️</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

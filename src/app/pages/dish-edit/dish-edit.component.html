@@ -1,0 +1,6 @@
+<section class="page">
+  <h1>Modifier le plat</h1>
+  @if (dish()) {
+    <app-dish-form [initial]="dish()!" submitLabel="Mettre à jour" (save)="onSave($event)" />
+  }
+</section>

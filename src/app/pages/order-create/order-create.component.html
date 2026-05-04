@@ -1,0 +1,51 @@
+<section class="page">
+  <h1>Nouvelle commande</h1>
+
+  <div class="customer">
+    <label>Nom du client : <input [(ngModel)]="customerName" /></label>
+    <label>Téléphone : <input [(ngModel)]="customerPhone" /></label>
+  </div>
+
+  <h2>Plats disponibles</h2>
+  <ul class="dishes">
+    @for (d of dishes(); track d.id) {
+      <li>
+        <span>{{ d.name }} — {{ d.price | number:'1.2-2' }} €</span>
+        <button (click)="addItem(d)">+ Ajouter</button>
+      </li>
+    }
+  </ul>
+
+  <h2>Récapitulatif</h2>
+  <table>
+    <thead>
+      <tr><th>Plat</th><th>Qté</th><th>Prix</th><th>Sous-total</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (it of items(); track it.dishId) {
+        <tr>
+          <td>{{ it.dish?.name }}</td>
+          <td>
+            <input type="number" min="1"
+                   [ngModel]="it.quantity"
+                   (ngModelChange)="updateQty(it.dishId, $event)"
+                   class="qty" />
+          </td>
+          <td>{{ it.unitPrice | number:'1.2-2' }} €</td>
+          <td>{{ it.unitPrice * it.quantity | number:'1.2-2' }} €</td>
+          <td><button (click)="removeItem(it.dishId)">🗑️</button></td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3"><strong>TOTAL</strong></td>
+        <td colspan="2"><strong>{{ total() | number:'1.2-2' }} €</strong></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <button class="primary" [disabled]="!canSubmit()" (click)="submit()">
+    Valider la commande
+  </button>
+</section>
